@@ -1,0 +1,493 @@
+{
+    "responseContext": {
+        "serviceTrackingParams": [
+            {
+                "service": "GFEEDBACK",
+                "params": [
+                    {
+                        "key": "is_viewed_live",
+                        "value": "False"
+                    },
+                    {
+                        "key": "ipcc",
+                        "value": "0"
+                    },
+                    {
+                        "key": "is_alc_surface",
+                        "value": "false"
+                    },
+                    {
+                        "key": "wh_paused",
+                        "value": "0"
+                    },
+                    {
+                        "key": "logged_in",
+                        "value": "1"
+                    }
+                ]
+            },
+            {
+                "service": "CSI",
+                "params": [
+                    {
+                        "key": "c",
+                        "value": "WEB"
+                    },
+                    {
+                        "key": "cver",
+                        "value": "2.20251105.01.00"
+                    },
+                    {
+                        "key": "yt_li",
+                        "value": "1"
+                    },
+                    {
+                        "key": "GetPlayer_rid",
+                        "value": "0x5e69d1597c7e579f"
+                    }
+                ]
+            },
+            {
+                "service": "GUIDED_HELP",
+                "params": [
+                    {
+                        "key": "logged_in",
+                        "value": "1"
+                    }
+                ]
+            },
+            {
+                "service": "ECATCHER",
+                "params": [
+                    {
+                        "key": "client.version",
+                        "value": "2.20251105"
+                    },
+                    {
+                        "key": "client.name",
+                        "value": "WEB"
+                    }
+                ]
+            }
+        ],
+        "maxAgeSeconds": 21540,
+        "mainAppWebResponseContext": {
+            "datasyncId": "103106286816903868698||",
+            "loggedOut": false,
+            "trackingParam": "kx_fmPxhoPZRXqIdrHk2UvdH7qhr_-3e4p4VfomlQLMWApzRgkuMsNLBwOcCE59TDtslLKPQ-SS"
+        },
+        "webResponseContextExtensionData": {
+            "hasDecorated": true
+        }
+    },
+    "playabilityStatus": {
+        "status": "OK",
+        "playableInEmbed": true,
+        "offlineability": {
+            "offlineabilityRenderer": {
+                "offlineable": true,
+                "formats": [
+                    {
+                        "name": {
+                            "runs": [
+                                {
+                                    "text": "풀 HD(1080p)"
+                                }
+                            ]
+                        },
+                        "formatType": "HD_1080",
+                        "availabilityType": "OFFLINEABILITY_AVAILABILITY_TYPE_PREMIUM_UNLOCKED",
+                        "savedSettingShouldExpire": false
+                    },
+                    {
+                        "name": {
+                            "runs": [
+                                {
+                                    "text": "높음(720p)"
+                                }
+                            ]
+                        },
+                        "formatType": "HD",
+                        "availabilityType": "OFFLINEABILITY_AVAILABILITY_TYPE_PREMIUM_UNLOCKED",
+                        "savedSettingShouldExpire": false
+                    },
+                    {
+                        "name": {
+                            "runs": [
+                                {
+                                    "text": "보통(360p)"
+                                }
+                            ]
+                        },
+                        "formatType": "SD",
+                        "availabilityType": "OFFLINEABILITY_AVAILABILITY_TYPE_PREMIUM_UNLOCKED",
+                        "savedSettingShouldExpire": false
+                    },
+                    {
+                        "name": {
+                            "runs": [
+                                {
+                                    "text": "낮음(144p)"
+                                }
+                            ]
+                        },
+                        "formatType": "LD",
+                        "availabilityType": "OFFLINEABILITY_AVAILABILITY_TYPE_PREMIUM_UNLOCKED",
+                        "savedSettingShouldExpire": false
+                    }
+                ],
+                "clickTrackingParams": "CAIQxzciEwjJweilyN2QAxXGBuoBHRxoPGgyC29mZmxpbmVsaXN0ygEElmN2eQ=="
+            }
+        },
+        "miniplayer": {
+            "miniplayerRenderer": {
+                "playbackMode": "PLAYBACK_MODE_ALLOW"
+            }
+        },
+        "contextParams": "Q0FFU0FnZ0M="
+    },
+    "streamingData": {
+        "expiresInSeconds": "21540",
+        "formats": [
+            {
+                "itag": 18,
+                "url": "https://rr1---sn-3u-nf0k.googlevideo.com/videoplayback?expire=1762455066\u0026ei=upkMacn8LsaNqL8PnNDxwQY\u0026ip=211.51.91.215\u0026id=o-ADNYzTtyTDPnReNwluIS9EVfqsA0uNrqg_fw8YGTmAWo\u0026itag=18\u0026source=youtube\u0026requiressl=yes\u0026xpc=EgVo2aDSNQ%3D%3D\u0026met=1762433466%2C\u0026mh=U6\u0026mm=31%2C29\u0026mn=sn-3u-nf0k%2Csn-3u-bh2z6\u0026ms=au%2Crdu\u0026mv=m\u0026mvi=1\u0026pl=20\u0026rms=au%2Cau\u0026ctier=SH\u0026pfa=5\u0026initcwndbps=3967500\u0026hightc=yes\u0026siu=1\u0026bui=AdEuB5SttbJ3Ay5Lb_uiKVr4JaOqg-ZPbFVGIyJRDfp3B8DhZoAYwIIvzsBFxj5PFhUSikD9DA\u0026spc=6b0G_KbxNRIeWqOr1oTFb0oar-W8XbGgUhOk6qbfF2EvZ1BUIbO6\u0026vprv=1\u0026svpuc=1\u0026mime=video%2Fmp4\u0026ns=rPUfjw01lMaJZsbJlGEB-PYQ\u0026rqh=1\u0026gir=yes\u0026clen=667693\u0026ratebypass=yes\u0026dur=9.856\u0026lmt=1762115771369123\u0026mt=1762432989\u0026fvip=1\u0026fexp=51355912%2C51552689%2C51565115%2C51565682%2C51580968\u0026c=WEB\u0026sefc=1\u0026txp=5400234\u0026n=z-knY5aZ8aWBoTecq3\u0026sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cctier%2Cpfa%2Chightc%2Csiu%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt\u0026sig=AJfQdSswRgIhAPLR1ZWJ4Cxmt56-GofQVVj6zHRELLNeLgJ0alW9VpXiAiEApzFdGQW2aYzQ4ITYu780OOgvgPtnMPSa86PQUuxX0gA%3D\u0026lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps\u0026lsig=APaTxxMwRgIhAKr1mxrufqgzXyfvWyitGEQCnuDL9pXmjpwSsQKi-3dTAiEAjSPVr-vKVJvARwpnTbBpUOYAG_B2DzNYqP8VBNI6wxY%3D",
+                "mimeType": "video/mp4; codecs=\"avc1.42001E, mp4a.40.2\"",
+                "bitrate": 545055,
+                "width": 360,
+                "height": 640,
+                "lastModified": "1762115771369123",
+                "contentLength": "667693",
+                "quality": "medium",
+                "fps": 30,
+                "qualityLabel": "360p",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 541958,
+                "audioQuality": "AUDIO_QUALITY_LOW",
+                "approxDurationMs": "9856",
+                "audioSampleRate": "48000",
+                "audioChannels": 1,
+                "qualityOrdinal": "QUALITY_ORDINAL_360P"
+            }
+        ],
+        "adaptiveFormats": [
+            {
+                "itag": 299,
+                "mimeType": "video/mp4; codecs=\"avc1.64002a\"",
+                "bitrate": 3124291,
+                "width": 1080,
+                "height": 1920,
+                "initRange": {
+                    "start": "0",
+                    "end": "741"
+                },
+                "indexRange": {
+                    "start": "742",
+                    "end": "797"
+                },
+                "lastModified": "1762116076290500",
+                "contentLength": "3798958",
+                "quality": "hd1080",
+                "fps": 60,
+                "qualityLabel": "1080p60",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 3101506,
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_1080P"
+            },
+            {
+                "itag": 303,
+                "mimeType": "video/webm; codecs=\"vp9\"",
+                "bitrate": 1812337,
+                "width": 1080,
+                "height": 1920,
+                "initRange": {
+                    "start": "0",
+                    "end": "217"
+                },
+                "indexRange": {
+                    "start": "218",
+                    "end": "251"
+                },
+                "lastModified": "1762117621809224",
+                "contentLength": "2017471",
+                "quality": "hd1080",
+                "fps": 60,
+                "qualityLabel": "1080p60",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 1647083,
+                "colorInfo": {
+                    "primaries": "COLOR_PRIMARIES_BT709",
+                    "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+                    "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+                },
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_1080P"
+            },
+            {
+                "itag": 399,
+                "mimeType": "video/mp4; codecs=\"av01.0.09M.08\"",
+                "bitrate": 1629162,
+                "width": 1080,
+                "height": 1920,
+                "initRange": {
+                    "start": "0",
+                    "end": "699"
+                },
+                "indexRange": {
+                    "start": "700",
+                    "end": "755"
+                },
+                "lastModified": "1762116646012779",
+                "contentLength": "1866919",
+                "quality": "hd1080",
+                "fps": 60,
+                "qualityLabel": "1080p60",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 1524171,
+                "colorInfo": {
+                    "primaries": "COLOR_PRIMARIES_BT709",
+                    "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+                    "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+                },
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_1080P"
+            },
+            {
+                "itag": 136,
+                "mimeType": "video/mp4; codecs=\"avc1.4d401f\"",
+                "bitrate": 1319524,
+                "width": 720,
+                "height": 1280,
+                "initRange": {
+                    "start": "0",
+                    "end": "739"
+                },
+                "indexRange": {
+                    "start": "740",
+                    "end": "795"
+                },
+                "lastModified": "1762116798276435",
+                "contentLength": "1436074",
+                "quality": "hd720",
+                "fps": 30,
+                "qualityLabel": "720p",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 1172424,
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_720P"
+            },
+            {
+                "itag": 247,
+                "mimeType": "video/webm; codecs=\"vp9\"",
+                "bitrate": 1374135,
+                "width": 720,
+                "height": 1280,
+                "initRange": {
+                    "start": "0",
+                    "end": "218"
+                },
+                "indexRange": {
+                    "start": "219",
+                    "end": "252"
+                },
+                "lastModified": "1762117745993919",
+                "contentLength": "1546054",
+                "quality": "hd720",
+                "fps": 30,
+                "qualityLabel": "720p",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 1262213,
+                "colorInfo": {
+                    "primaries": "COLOR_PRIMARIES_BT709",
+                    "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+                    "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+                },
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_720P"
+            },
+            {
+                "itag": 298,
+                "mimeType": "video/mp4; codecs=\"avc1.4d4020\"",
+                "bitrate": 1842575,
+                "width": 720,
+                "height": 1280,
+                "initRange": {
+                    "start": "0",
+                    "end": "739"
+                },
+                "indexRange": {
+                    "start": "740",
+                    "end": "795"
+                },
+                "lastModified": "1762115815148372",
+                "contentLength": "2243902",
+                "quality": "hd720",
+                "fps": 60,
+                "qualityLabel": "720p60",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 1831943,
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_720P"
+            },
+            {
+                "itag": 302,
+                "mimeType": "video/webm; codecs=\"vp9\"",
+                "bitrate": 1270219,
+                "width": 720,
+                "height": 1280,
+                "initRange": {
+                    "start": "0",
+                    "end": "217"
+                },
+                "indexRange": {
+                    "start": "218",
+                    "end": "251"
+                },
+                "lastModified": "1762116081310276",
+                "contentLength": "1387243",
+                "quality": "hd720",
+                "fps": 60,
+                "qualityLabel": "720p60",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 1132558,
+                "colorInfo": {
+                    "primaries": "COLOR_PRIMARIES_BT709",
+                    "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+                    "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+                },
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_720P"
+            },
+            {
+                "itag": 398,
+                "mimeType": "video/mp4; codecs=\"av01.0.08M.08\"",
+                "bitrate": 1160765,
+                "width": 720,
+                "height": 1280,
+                "initRange": {
+                    "start": "0",
+                    "end": "699"
+                },
+                "indexRange": {
+                    "start": "700",
+                    "end": "755"
+                },
+                "lastModified": "1762116100723915",
+                "contentLength": "1307582",
+                "quality": "hd720",
+                "fps": 60,
+                "qualityLabel": "720p60",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 1067522,
+                "colorInfo": {
+                    "primaries": "COLOR_PRIMARIES_BT709",
+                    "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+                    "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+                },
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_720P"
+            },
+            {
+                "itag": 779,
+                "mimeType": "video/webm; codecs=\"vp9\"",
+                "bitrate": 458013,
+                "width": 608,
+                "height": 1080,
+                "initRange": {
+                    "start": "0",
+                    "end": "218"
+                },
+                "indexRange": {
+                    "start": "219",
+                    "end": "252"
+                },
+                "lastModified": "1762115737009248",
+                "contentLength": "545805",
+                "quality": "large",
+                "fps": 30,
+                "qualityLabel": "480p",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 445600,
+                "colorInfo": {
+                    "primaries": "COLOR_PRIMARIES_BT709",
+                    "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+                    "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+                },
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_608P_SAVER"
+            },
+            {
+                "itag": 780,
+                "mimeType": "video/webm; codecs=\"vp9\"",
+                "bitrate": 814987,
+                "width": 608,
+                "height": 1080,
+                "initRange": {
+                    "start": "0",
+                    "end": "218"
+                },
+                "indexRange": {
+                    "start": "219",
+                    "end": "252"
+                },
+                "lastModified": "1762116263482542",
+                "contentLength": "917337",
+                "quality": "large",
+                "fps": 30,
+                "qualityLabel": "480p",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 748922,
+                "colorInfo": {
+                    "primaries": "COLOR_PRIMARIES_BT709",
+                    "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+                    "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+                },
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_608P"
+            },
+            {
+                "itag": 788,
+                "mimeType": "video/mp4; codecs=\"av01.0.04M.08\"",
+                "bitrate": 491972,
+                "width": 608,
+                "height": 1080,
+                "initRange": {
+                    "start": "0",
+                    "end": "699"
+                },
+                "indexRange": {
+                    "start": "700",
+                    "end": "755"
+                },
+                "lastModified": "1762115824010453",
+                "contentLength": "560149",
+                "quality": "large",
+                "fps": 30,
+                "qualityLabel": "480p",
+                "projectionType": "RECTANGULAR",
+                "averageBitrate": 457311,
+                "colorInfo": {
+                    "primaries": "COLOR_PRIMARIES_BT709",
+                    "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+                    "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+                },
+                "approxDurationMs": "9799",
+                "qualityOrdinal": "QUALITY_ORDINAL_608P"
+            },
+            {
+                "itag": 135,
+                "mimeType": "video/mp4; codecs=\"avc1.4d401f\"",
+                "bitrate": 490383,
+                "width": 480,
+                "height": 854,
+                "initRange": {
+                    "start": "0",
+                    "end": "740"
+                },
+                "indexRange": {
+                    "start": "741",
+                    "end": "796"
+                },
+                "lastModified": "1762116798917182",
+                "contentLength":"5…

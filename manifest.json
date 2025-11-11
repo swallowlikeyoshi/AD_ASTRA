@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "애드 아스트라 (Ad Astra)",
+  "version": "0.1",
+  "description": "숏폼 콘텐츠의 사실 여부를 확인합니다.",
+  "permissions": [
+    "storage" 
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "http://127.0.0.1:5000/*" 
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
