@@ -30,6 +30,7 @@ observer.observe(document.body, {
 
 
 // 2. '정보 아이콘' 생성 및 주입
+// 2. '정보 아이콘' 생성 및 주입
 function createIcon(container) {
   adAstraIcon = document.createElement("div");
   adAstraIcon.className = "ad-astra-icon-container"; 
@@ -38,7 +39,7 @@ function createIcon(container) {
     <div class="ad-astra-icon">
       <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" focusable="false" style="pointer-events: none; display: block; width: 100%; height: 100%;">
         <g>
-          <path d="M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10s10-4.48,10-10S17.52,2,12,2z M13,17h-2v-6h2V17z M13,9h-2V7h2V9z" fill="white"></path>
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="white"></path>
         </g>
       </svg>
     </div>
@@ -51,26 +52,9 @@ function createIcon(container) {
     togglePanel();
   });
 
-  // 1️⃣ like-button-view-model 요소 선택
   const likeButton = document.querySelector("reel-action-bar-view-model > like-button-view-model");
-
-  // 3️⃣ like-button-view-model의 부모 노드에 접근 (#button-bar > reel-action-bar-view-model)
   const parent = likeButton.parentNode;
-
-  // 4️⃣ like-button-view-model 바로 앞에 div 삽입
   parent.insertBefore(adAstraIcon, likeButton);
-  
-  // --- 이 부분이 핵심 수정 ---
-  // 기존 버튼 묶음(like, dislike 등)인 'button-bar'를 찾습니다.
-  // const buttonBar = container.querySelector("#button-bar > reel-action-bar-view-model");
-  
-  // if (buttonBar) {
-  //   // 'button-bar'의 *앞에* (즉, 위에) 아이콘을 삽입합니다.
-  //   container.insertBefore(adAstraIcon, buttonBar);
-  // } else {
-  //   // 찾지 못하면 그냥 맨 끝에 추가합니다 (비상시)
-  //   container.appendChild(adAstraIcon);
-  // }
 }
 
 // 3. '앵커 패널' 생성
@@ -123,36 +107,6 @@ function togglePanel(forceOpen = null) {
   }
 }
 
-// // 5. 스크립트 분석 요청 (기존 로직과 거의 동일)
-// function requestTranscriptAnalysis() {
-//   const transcriptSegments = document.querySelectorAll('ytd-transcript-segment-renderer yt-formatted-string');
-  
-//   if (transcriptSegments.length > 0) {
-//     let fullTranscript = "";
-//     transcriptSegments.forEach(segment => {
-//       fullTranscript += segment.textContent + " ";
-//     });
-
-//     // 마지막으로 보낸 스크립트와 다를 때만 전송
-//     if (fullTranscript.trim() && fullTranscript !== lastSentTranscript) {
-//       lastSentTranscript = fullTranscript;
-//       console.log("Ad Astra: 스크립트 추출 및 분석 요청:", fullTranscript);
-
-//       // 백그라운드로 전송
-//       chrome.runtime.sendMessage({
-//         type: "ANALYZE_TEXT",
-//         transcript: fullTranscript
-//       });
-//     }
-//   } else {
-//     // 스크립트를 찾지 못한 경우
-//     const panelContent = document.getElementById("ad-astra-panel-content");
-//     if (panelContent) {
-//       panelContent.innerHTML = "<p>분석할 스크립트를 찾을 수 없습니다. 영상의 '스크립트 표시'를 켜주세요.</p>";
-//     }
-//   }
-// }
-
 // 6. 백그라운드로부터 AI 분석 결과 수신 (기존 로직)
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "ANALYSIS_RESULT") {
@@ -176,11 +130,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-
 // 7. 아이콘과 패널을 위한 CSS 주입
 function injectStyles() {
   const style = document.createElement('style');
+  // (수정) CSS 전체를 새로운 디자인에 맞게 교체
   style.textContent = `
+    /* --- 1. 아이콘 --- */
+    
     /* 아이콘 컨테이너 (유튜브 버튼과 유사하게) */
     .ad-astra-icon-container {
       display: flex;
@@ -203,9 +159,32 @@ function injectStyles() {
       justify-content: center;
       padding: 12px;
       box-sizing: border-box; /* 패딩 포함 크기 고정 */
+      transition: background-color 0.2s ease;
+
+      /* (추가) 2-2. 넛지 애니메이션 */
+      animation: ad-astra-pulse 2s infinite cubic-bezier(0.66, 0, 0, 1);
     }
-    .ad-astra-icon:hover {
+    
+    /* (추가) 2-2. 넛지 키프레임 (주황색) */
+    @keyframes ad-astra-pulse {
+      0% {
+        box-shadow: 0 0 0 0px rgba(255, 165, 0, 0.7);
+        transform: scale(1);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(255, 165, 0, 0);
+        transform: scale(1.1);
+      }
+      100% {
+        box-shadow: 0 0 0 0px rgba(255, 165, 0, 0);
+        transform: scale(1);
+      }
+    }
+
+    .ad-astra-icon-container:hover .ad-astra-icon {
       background-color: rgba(255, 255, 255, 0.2);
+      animation-play-state: paused; /* 호버 시 애니메이션 중지 */
+      transform: scale(1.1); /* 호버 시 살짝 커짐 */
     }
     
     /* 아이콘 아래 텍스트 */
@@ -214,7 +193,7 @@ function injectStyles() {
       margin-top: 4px;
     }
     
-    /* --- 앵커 패널 --- */
+    /* --- 2. 앵커 패널 --- */
     #ad-astra-panel {
       position: absolute; /* ytd-shorts 기준 */
       top: 0;
@@ -225,6 +204,8 @@ function injectStyles() {
       color: white;
       border-left: 1px solid #303030;
       z-index: 9999;
+      display: flex; /* (추가) 헤더/컨텐츠 분리 */
+      flex-direction: column;
       
       /* 숨기기 (오른쪽 밖으로) */
       transform: translateX(100%);
@@ -242,6 +223,7 @@ function injectStyles() {
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #303030;
+      flex-shrink: 0; /* (추가) 높이 고정 */
     }
     .ad-astra-panel-header h3 {
       margin: 0;
@@ -258,20 +240,111 @@ function injectStyles() {
     #ad-astra-panel-content {
       padding: 16px;
       font-size: 14px;
+      overflow-y: auto; /* (추가) 컨텐츠가 길면 스크롤 */
+      flex-grow: 1; /* (추가) 남은 공간 모두 차지 */
+      display: flex; /* (추가) */
+      flex-direction: column; /* (추가) */
+      gap: 12px; /* (추가) 정보 블록 사이의 간격 */
     }
-    .analysis-item {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      font-size: 16px;
+    
+    /* (★신규★) 1-1. 정보 블록 (카드 UI) */
+    .ad-astra-info-block {
+      background-color: #272727; /* 유튜브 다크모드 툴팁 배경 */
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    /* (★신규★) 1-1. 정보 블록 - 제목 */
+    .ad-astra-info-title {
+      font-size: 13px;
+      color: #AAAAAA; /* 유튜브 비활성 텍스트 색상 */
+      margin: 0 0 8px 0;
+      font-weight: 500;
+    }
+    
+    /* (★신규★) 1-1. 정보 블록 - 내용 */
+    .ad-astra-info-content {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .ad-astra-info-content strong {
+      font-weight: 600;
+    }
+    .ad-astra-info-content p {
+      margin: 0; /* 단락 기본 마진 제거 */
+    }
+
+    /* (★신규★) '주의' 등급 스타일 */
+    .ad-astra-warning {
+      color: #FF6B6B; /* 부드러운 빨간색 */
+      font-weight: 700 !important;
+    }
+
+    /* (★신규★) 링크 스타일 */
+    .ad-astra-links {
+      padding-left: 20px;
+      margin: 0;
+    }
+    .ad-astra-links li {
+      margin-bottom: 8px;
+    }
+    .ad-astra-links li:last-child {
+      margin-bottom: 0;
+    }
+    .ad-astra-info-content a {
+      color: #3EA6FF; /* 유튜브 링크 색상 */
+      text-decoration: none;
+    }
+    .ad-astra-info-content a:hover {
+      text-decoration: underline;
+    }
+    
+    /* (★수정★) 1-2. '더보기' (Collapsible) CSS */
+    .collapsible {
+      position: relative; /* 그라데이션을 위해 relative 유지 */
+      max-height: 80px; /* (조절 가능) 축약 시 최대 높이 */
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    
+    /* (★수정★) 그라데이션은 .collapsible에 그대로 유지 */
+    .collapsible:not(.expanded)::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 30px;
+      background: linear-gradient(to bottom, transparent, #272727);
+      pointer-events: none; /* 그라데이션이 버튼 클릭 방해하지 않도록 */
+    }
+
+    /* (★수정★) 1-2. 펼쳐진 상태 */
+    .collapsible.expanded {
+      max-height: 1000px; /* (충분히 큰 값) */
+      transition: max-height 0.5s ease-in;
+    }
+    
+    /* (★수정★) 1-2. '더보기' 버튼 스타일 */
+    .ad-astra-read-more {
+      background: none;
+      border: none;
+      color: #AAAAAA;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 4px 0 0 0;
+      margin-top: 4px; /* 잘린 텍스트와 버튼 사이의 간격 */
+    }
+    
+    .ad-astra-read-more:hover {
+      color: #FFFFFF;
     }
   `;
   document.head.appendChild(style);
 }
 
 // 5. 스크립트 분석 요청 (완전히 새로운 로직)
-// content.js의 requestTranscriptAnalysis 함수를 이걸로 교체하세요.
-
 function requestTranscriptAnalysis() {
   const panelContent = document.getElementById("ad-astra-panel-content");
   
@@ -283,9 +356,9 @@ function requestTranscriptAnalysis() {
   if (currentVideoId === lastSentVideoId) { /* ... (중복 알림) ... */ return; }
   
   // 3. (괄호 짝 맞추기) playerResponse JSON 찾기
+  // ... (이 부분은 기존 코드와 동일하게 유지) ...
   const scripts = document.querySelectorAll('script');
   let playerResponse = null;
-  // ... (이전의 '괄호 짝 맞추기' for 루프 - 변경 없음) ...
   for (const script of scripts) {
     const scriptText = script.textContent;
     const startStr = 'var ytInitialPlayerResponse = ';
@@ -325,65 +398,81 @@ function requestTranscriptAnalysis() {
   console.log("Ad Astra: 선택된 자막 URL:", transcriptUrl);
   
   // 5. (★ 여기가 핵심 ★) 
-  // background.js로 URL을 보내는 대신, content.js가 직접 fetch하고 파싱합니다.
   if (transcriptUrl) {
       panelContent.innerHTML = "<p>자막 URL을 찾았습니다. Fetch 요청 중...</p>";
       
-      // (★ 여기가 핵심 ★) 
-      // background.js에 'fetch'를 대신 해달라고 요청
-      // chrome.runtime.sendMessage({
-      //   type: "FETCH_XML",
-      //   url: transcriptUrl
-      // });
-
+      // (★ 핵심 수정 1: HTML 구조 변경 ★)
+      // .collapsible 클래스를 텍스트 단락(<p>)만 감싸도록 수정하고,
+      // <button>은 .ad-astra-info-content 바로 아래로 이동시킵니다.
       panelContent.innerHTML = `
-        <div class="analysis-item">
-          <span>AI 컨텐츠 비율</span>
-          <strong>2%</strong>
+        <div class="ad-astra-info-block">
+          <h4 class="ad-astra-info-title">AI 컨텐츠 비율</h4>
+          <div class="ad-astra-info-content">
+            <strong>2%</strong>
+          </div>
         </div>
-        <div class="analysis-item">
-          <span>영상 스크립트</span>
-        </div>
-        <div class="analysis-item">
-          <div>연예인들은 왜 이렇게 살을 잘
-              뺄까요? 원리는 간단합니다. 직업이
-              직업이다 보니 살이 빠지는 원리를 잘
-              알고 있는 거죠. 요즘 연액의
-              트렌드는 예전처럼 무턱대고 굶고
-              운동하는게 아닌 ... 더보기
+
+        <div class="ad-astra-info-block">
+          <h4 class="ad-astra-info-title">영상 스크립트</h4>
+          <div class="ad-astra-info-content">
+            <div class="collapsible">
+              <p>연예인들은 왜 이렇게 살을 잘 뺄까요? 원리는 간단합니다. 직업이 직업이다 보니 살이 빠지는 원리를 잘 알고 있는 거죠. 요즘 연액의 트렌드는 예전처럼 무턱대고 굶고 운동하는게 아닌 어쩌구 저쩌구 긴 텍스트가 여기에 들어갑니다. 이 부분은 자동으로 축약됩니다.</p>
             </div>
+            <button class="ad-astra-read-more">...더보기</button>
+          </div>
         </div>
-        <div class="analysis-item">
-          <span>내용 신뢰도 평가</span>
-          <strong style="color: red;">주의</strong><br>
-        </div>
-        <div class="analysis-item">
-          <span>의심 키워드</span>
-          <strong>염증 수치, 만성 염증</strong>
-        </div>
-        <div class="analysis-item">
-          <span>AI 분석 결과</span>
-        </div>
-        <div class="analysis-item">
-          <strong>제출해주신 광고 스크립트의 신뢰도는 매우 낮습니다.
 
-          이 스크립트는 다이어트 보조제/건강기능식품 광고에서 전형적으로 나타나는 과장 및 논리적 비약을 여러 곳에서 사용하고 있습니다.
-
-          이 광고 스크립트는 **"비만과 염증은 관련이 있다"**는 과학적 사실(Kernel of Truth)을 가져와, **"염증이 모든 문제의 원인이며, 이 제품이 염증을 '청소'하여 살을 '알아서' 빠지게 한다"**는 식으로 극단적으로 과장하고 왜곡하고 있습니다.
-
-          실제로 제품 후기(Source 2.1) 중에는 "다이어트는 효과 1도 못받았습니다"라고 솔직하게 밝힌 내용도 있는 반면, 광고 스크립트는 검증 불가능한 기적적인 효과를 약속하고 있습니다.
-
-          따라서 이 스크립트의 내용은 신뢰하기 어렵습니다.
-          </strong>
+        <div class="ad-astra-info-block">
+          <h4 class="ad-astra-info-title">내용 신뢰도 평가</h4>
+          <div class="ad-astra-info-content">
+            <strong class="ad-astra-warning">주의</strong>
+          </div>
         </div>
-        <div class="analysis-item">
-          <span>근거 자료</span><br>
-          <div>
-            1. 염증과 비만의 관련성에 대한 과학적 연구: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3018636/" target="_blank">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3018636/</a><br>
-            2. 제품 후기: <a href="https://example.com/product-reviews" target="_blank">https://example.com/product-reviews</a>
+        
+        <div class="ad-astra-info-block">
+          <h4 class="ad-astra-info-title">의심 키워드</h4>
+          <div class="ad-astra-info-content">
+            <strong>염증 수치, 만성 염증</strong>
+          </div>
+        </div>
+
+        <div class="ad-astra-info-block">
+          <h4 class="ad-astra-info-title">AI 분석 결과</h4>
+          <div class="ad-astra-info-content">
+            <div class="collapsible">
+              <p>제출해주신 광고 스크립트의 신뢰도는 매우 낮습니다. 이 스크립트는 다이어트 보조제/건강기능식품 광고에서 전형적으로 나타나는 과장 및 논리적 비약을 여러 곳에서 사용하고 있습니다. (중략...) 따라서 이 스크립트의 내용은 신뢰하기 어렵습니다.</p>
+            </div>
+            <button class="ad-astra-read-more">...더보기</button>
+          </div>
+        </div>
+        
+        <div class="ad-astra-info-block">
+          <h4 class="ad-astra-info-title">근거 자료</h4>
+          <div class="ad-astra-info-content">
+            <ol class="ad-astra-links">
+              <li>염증과 비만의 관련성에 대한 과학적 연구: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3018636/" target="_blank">PMC3018636</a></li>
+              <li>제품 후기: <a href="https://example.com/product-reviews" target="_blank">example.com/product-reviews</a></li>
+            </ol>
           </div>
         </div>
       `;
+      
+      // (★ 핵심 수정 2: JS 이벤트 리스너 로직 변경 ★)
+      panelContent.querySelectorAll('.ad-astra-read-more').forEach(button => {
+        button.addEventListener('click', () => {
+          // 1. 버튼의 부모인 .ad-astra-info-content를 찾습니다.
+          const contentBlock = button.closest('.ad-astra-info-content');
+          // 2. 그 안에서 .collapsible 요소를 찾습니다. (이전: button.closest('.collapsible'))
+          const collapsible = contentBlock.querySelector('.collapsible');
+          
+          if (collapsible) {
+            // 'expanded' 클래스를 토글합니다.
+            const isExpanded = collapsible.classList.toggle('expanded');
+            // 버튼 텍스트를 변경합니다.
+            button.textContent = isExpanded ? '접기' : '...더보기';
+          }
+        });
+      });
       
       // (성공/실패 여부와 관계없이 ID는 저장 - 중복 요청 방지)
       lastSentVideoId = currentVideoId; 
